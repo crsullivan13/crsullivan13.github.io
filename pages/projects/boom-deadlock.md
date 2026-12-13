@@ -19,4 +19,4 @@ The writeback buffer never drains because the LLC only processes writebacks when
 
 ## The Fix
 
-I added a new *Early GrantAck* state to the BOOM MSHR state machine. When a refill requires a writeback, the MSHR now sends the *GrantAck* before attempting the writeback — breaking the circular dependency, freeing the LLC MSHR, and allowing writeback buffers to drain. The fix is merged upstream and enabled evaluation of cache contention on a quad-core SoC in FireSim.
+I added a new *Early GrantAck* state to the BOOM MSHR state machine. When a refill requires a writeback, the MSHR now sends the *GrantAck* before attempting the writeback — breaking the circular dependency, freeing the LLC MSHR, and allowing writeback buffers to drain. The fix is available and enabled evaluation of cache contention on a quad-core SoC in FireSim.
